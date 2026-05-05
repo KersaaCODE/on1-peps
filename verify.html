@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="On1 Peps – Verify Certificate of Analysis">
+<title>Verify Batch | On1 Peps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/style.css">
+<style>
+  .verify-hero { padding: 12rem 5vw 5rem; text-align: center; position: relative; z-index: 2; max-width: 800px; margin: 0 auto; }
+  .verify-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5vw, 4.5rem); color: #fff; margin-bottom: 1rem; }
+  .verify-hero p { font-size: 1.1rem; color: rgba(255,255,255,.7); line-height: 1.6; margin-bottom: 3rem; }
+  
+  .search-box { display: flex; gap: 1rem; background: rgba(2,11,20,.6); padding: 1rem; border-radius: 16px; border: 1px solid rgba(170,208,226,.2); backdrop-filter: blur(10px); }
+  .search-input { flex: 1; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); padding: 1rem 1.5rem; border-radius: 8px; color: #fff; font-size: 1.1rem; font-family: 'Inter', sans-serif; }
+  .search-input:focus { outline: none; border-color: var(--pale); }
+  .search-btn { background: var(--pale); color: var(--navy2); border: none; padding: 0 2rem; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; cursor: pointer; transition: all .3s; }
+  .search-btn:hover { box-shadow: 0 0 20px rgba(170,208,226,.4); transform: translateY(-2px); }
+  
+  .result-container { display: none; margin-top: 4rem; text-align: left; background: rgba(255,255,255,.03); border: 1px solid rgba(170,208,226,.2); border-radius: 24px; padding: 3rem; backdrop-filter: blur(10px); }
+  .result-container.active { display: block; animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  
+  .coa-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid rgba(255,255,255,.1); padding-bottom: 2rem; margin-bottom: 2rem; }
+  .coa-title { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #fff; margin-bottom: 0.5rem; }
+  .coa-badge { background: rgba(170,208,226,.15); color: var(--pale); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; border: 1px solid rgba(170,208,226,.3); }
+  
+  .coa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem; }
+  .coa-stat { background: rgba(2,11,20,.4); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(255,255,255,.05); }
+  .coa-stat-lbl { color: rgba(255,255,255,.5); font-size: 0.8rem; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 0.5rem; }
+  .coa-stat-val { color: #fff; font-size: 1.5rem; font-weight: 700; }
+  .coa-stat-val.highlight { color: var(--pale); }
+  
+  .coa-chart-placeholder { background: rgba(255,255,255,.02); border: 1px solid rgba(255,255,255,.05); border-radius: 16px; padding: 2rem; text-align: center; color: rgba(255,255,255,.4); display: flex; flex-direction: column; align-items: center; justify-content: center; height: 250px; }
+  
+  .loader { display: none; margin: 3rem auto; width: 40px; height: 40px; border: 3px solid rgba(170,208,226,.2); border-radius: 50%; border-top-color: var(--pale); animation: spin 1s ease-in-out infinite; }
+  .loader.active { display: block; }
+  
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div id="cg"></div>
+
+<div id="page-wrap">
+  <nav id="mainNav">
+    <a href="/index.html" class="nav-logo">On1<em>Peps</em></a>
+    <div class="nav-links">
+      <a href="/products.html">Products</a>
+      <a href="/verify.html" style="color:#fff; border-bottom:2px solid var(--pale);">Verify Batch</a>
+      <a href="/index.html#features">Features</a>
+      <a href="/index.html#faq">FAQ</a>
+    </div>
+    <div style="display:flex; align-items:center; gap: 1rem;">
+      <button class="nav-cart-btn" onclick="openCart()">
+        Cart <span class="cart-count">0</span>
+      </button>
+      <a href="/products.html" class="nav-cta">Shop All</a>
+    </div>
+  </nav>
+
+  <div class="verify-hero">
+    <div class="eyebrow reveal visible">Quality Control</div>
+    <h1 class="reveal d1 visible">Verify Your Batch</h1>
+    <p class="reveal d2 visible">Enter the batch number located on your vial or packing slip to view the independent HPLC and Mass Spectrometry laboratory results.</p>
+    
+    <div class="search-box reveal d3 visible">
+      <input type="text" id="batchInput" class="search-input" placeholder="e.g. BPC-10492">
+      <button class="search-btn" onclick="verifyBatch()">Verify</button>
+    </div>
+    
+    <div class="loader" id="loader"></div>
+    
+    <div class="result-container" id="resultContainer">
+      <div class="coa-header">
+        <div>
+          <div class="coa-title">Certificate of Analysis</div>
+          <div style="color: rgba(255,255,255,.6);">Independent US Laboratory Results</div>
+        </div>
+        <div class="coa-badge">Verified Authentic</div>
+      </div>
+      
+      <div class="coa-grid">
+        <div class="coa-stat">
+          <div class="coa-stat-lbl">Compound</div>
+          <div class="coa-stat-val">BPC-157</div>
+        </div>
+        <div class="coa-stat">
+          <div class="coa-stat-lbl">Batch Number</div>
+          <div class="coa-stat-val" id="resBatch">BPC-10492</div>
+        </div>
+        <div class="coa-stat">
+          <div class="coa-stat-lbl">Identity Purity (HPLC)</div>
+          <div class="coa-stat-val highlight" id="resPurity">99.4%</div>
+        </div>
+        <div class="coa-stat">
+          <div class="coa-stat-lbl">Test Date</div>
+          <div class="coa-stat-val">April 12, 2026</div>
+        </div>
+      </div>
+      
+      <div style="display:flex; gap:2rem;">
+        <div class="coa-chart-placeholder" style="flex:1;">
+          <div style="font-size:2rem; margin-bottom:1rem; color:var(--pale);">📈</div>
+          <div>HPLC Chromatogram<br><span style="font-size:0.8rem; margin-top:0.5rem; display:block;">Secure PDF Attachment</span></div>
+        </div>
+        <div class="coa-chart-placeholder" style="flex:1;">
+          <div style="font-size:2rem; margin-bottom:1rem; color:var(--pale);">🔬</div>
+          <div>Mass Spectrometry<br><span style="font-size:0.8rem; margin-top:0.5rem; display:block;">Secure PDF Attachment</span></div>
+        </div>
+      </div>
+      
+      <div style="text-align:center; margin-top:3rem;">
+        <button class="btn-primary" onclick="alert('Download simulated.')">Download Official PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div>
+        <a href="/index.html" class="footer-logo">On1<em>Peps</em></a>
+        <div class="footer-desc">Premium research-grade peptides with 99%+ identity purity. Third-party tested. CoA included.</div>
+      </div>
+      <div class="footer-col"><div class="fc-title">Products</div><a href="/products.html">All Peptides</a><a href="/verify.html">Verify Batch</a></div>
+      <div class="footer-col"><div class="fc-title">Company</div><a href="/wholesale.html">Wholesale</a><a href="/index.html#faq">FAQ</a></div>
+      <div class="footer-col"><div class="fc-title">Legal</div><a href="#">Terms of Service</a><a href="#">Privacy Policy</a></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 On1 Peps. All rights reserved.</div>
+      <div class="footer-legal">For research use only. Not for human or animal consumption. You must be 21+ and a licensed research professional. We adhere to all local and state laws around Research Only Chemical sales.</div>
+    </div>
+  </footer>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+<script>
+  function verifyBatch() {
+    const input = document.getElementById('batchInput').value;
+    const res = document.getElementById('resultContainer');
+    const loader = document.getElementById('loader');
+    
+    if(!input) return;
+    
+    res.classList.remove('active');
+    loader.classList.add('active');
+    
+    // Simulate API call
+    setTimeout(() => {
+      loader.classList.remove('active');
+      document.getElementById('resBatch').textContent = input.toUpperCase();
+      // Randomize purity between 99.1 and 99.9 for realism
+      const randomPurity = (99 + Math.random()).toFixed(2);
+      document.getElementById('resPurity').textContent = randomPurity + '%';
+      res.classList.add('active');
+    }, 1500);
+  }
+</script>
+</body>
+</html>

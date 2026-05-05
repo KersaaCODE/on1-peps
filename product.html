@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="On1 Peps – Premium Research Peptides">
+<title id="pageTitle">Loading... | On1 Peps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/style.css">
+<style>
+  .prod-hero {
+    display: flex; gap: 4rem; padding: 10rem 5vw 5rem; position: relative; z-index: 2; align-items: center; max-width: 1400px; margin: 0 auto; min-height: 80vh;
+  }
+  .prod-img-col { flex: 1; position: relative; }
+  .prod-img-box {
+    background: radial-gradient(circle at center, rgba(170,208,226,0.1) 0%, transparent 70%);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 24px; padding: 4rem; display: flex; justify-content: center; align-items: center; backdrop-filter: blur(10px);
+    height: 100%; min-height: 500px;
+  }
+  .prod-img-box img { width: 100%; max-width: 350px; filter: drop-shadow(0 20px 30px rgba(0,0,0,0.6)); }
+  
+  .prod-info-col { flex: 1; }
+  .prod-cat { color: var(--pale); font-size: .8rem; text-transform: uppercase; letter-spacing: .2em; font-weight: 700; margin-bottom: 1rem; }
+  .prod-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5vw, 4.5rem); color: #fff; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+  .prod-desc { font-size: 1.1rem; color: rgba(255,255,255,.7); line-height: 1.6; margin-bottom: 2.5rem; max-width: 600px; }
+  
+  .prod-purchase-box {
+    background: rgba(2,11,20,.6); border: 1px solid rgba(170,208,226,.2); border-radius: 16px; padding: 2rem; backdrop-filter: blur(10px); max-width: 500px;
+  }
+  .prod-select-lbl { font-size: .8rem; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .1em; margin-bottom: .5rem; display: block; }
+  .prod-select {
+    width: 100%; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); color: #fff; padding: 1rem; border-radius: 8px; font-size: 1.1rem; margin-bottom: 1.5rem; font-family: 'Inter', sans-serif; appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23aad0e2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat; background-position: right 1rem center; background-size: 1em; cursor: pointer;
+  }
+  .prod-select:focus { outline: none; border-color: var(--pale); }
+  .prod-price { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--pale); font-weight: 700; margin-bottom: 1.5rem; }
+  .prod-add-btn {
+    display: block; width: 100%; text-align: center; background: var(--pale); color: var(--navy2); font-weight: 700; padding: 1.2rem; border-radius: 8px; text-transform: uppercase; letter-spacing: .1em; cursor: pointer; transition: all .3s; font-size: 1rem; border: none;
+  }
+  .prod-add-btn:hover { box-shadow: 0 0 20px rgba(170,208,226,.4); transform: translateY(-2px); }
+  
+  .cro-section { padding: 5rem 5vw; position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; }
+  .cro-section-title { font-family: 'Playfair Display', serif; font-size: 3rem; color: #fff; text-align: center; margin-bottom: 4rem; }
+  
+  .cro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .cro-text { color: rgba(255,255,255,.7); font-size: 1.1rem; line-height: 1.8; }
+  
+  .feelings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+  .feeling-card {
+    background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.05); padding: 2.5rem 2rem; border-radius: 16px; text-align: center; transition: all .3s;
+  }
+  .feeling-card:hover { transform: translateY(-5px); background: rgba(255,255,255,.05); border-color: rgba(170,208,226,.2); }
+  .feeling-icon { font-size: 3rem; margin-bottom: 1.5rem; }
+  .feeling-text { color: #fff; font-weight: 500; line-height: 1.6; font-size: 1.05rem; }
+  
+  @media(max-width: 900px) {
+    .prod-hero { flex-direction: column; padding-top: 8rem; }
+    .cro-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .prod-title { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div id="cg"></div>
+
+<div id="page-wrap">
+  <nav id="mainNav">
+    <a href="/index.html" class="nav-logo">On1<em>Peps</em></a>
+    <div class="nav-links">
+      <a href="/products.html">Products</a>
+      <a href="/index.html#quality">Research</a>
+      <a href="/index.html#features">Features</a>
+      <a href="/index.html#faq">FAQ</a>
+    </div>
+    <div style="display:flex; align-items:center; gap: 1rem;">
+      <button class="nav-cart-btn" onclick="openCart()">
+        Cart <span class="cart-count">0</span>
+      </button>
+      <a href="/products.html" class="nav-cta">Shop All</a>
+    </div>
+  </nav>
+
+  <!-- CONTENT INJECTED VIA JS -->
+  <div id="productContent"></div>
+
+  <footer>
+    <div class="footer-top">
+      <div>
+        <a href="/index.html" class="footer-logo">On1<em>Peps</em></a>
+        <div class="footer-desc">Premium research-grade peptides with 99%+ identity purity. Third-party tested. CoA included.</div>
+      </div>
+      <div class="footer-col"><div class="fc-title">Products</div><a href="/products.html">All Peptides</a><a href="/product.html?id=BPC-157">BPC-157</a><a href="/product.html?id=TB-500">TB-500</a><a href="/product.html?id=NAD%2B">NAD+</a></div>
+      <div class="footer-col"><div class="fc-title">Company</div><a href="/index.html#features">Features</a><a href="/index.html#quality">Research</a><a href="/index.html#faq">FAQ</a></div>
+      <div class="footer-col"><div class="fc-title">Legal</div><a href="#">Terms of Service</a><a href="#">Privacy Policy</a><a href="#">Contact Us</a></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 On1 Peps. All rights reserved.</div>
+      <div class="footer-legal">For research use only. Not for human or animal consumption. You must be 21+ and a licensed research professional. We adhere to all local and state laws around Research Only Chemical sales.</div>
+    </div>
+  </footer>
+</div><!-- end #page-wrap -->
+
+<script type="module" src="/src/main.js"></script>
+<script type="module">
+  import { getProductData } from '/src/data.js';
+
+  const params = new URLSearchParams(window.location.search);
+  const productId = params.get('id');
+  const productContent = document.getElementById('productContent');
+  const pageTitle = document.getElementById('pageTitle');
+
+  if (!productId) {
+    window.location.href = '/products.html';
+  } else {
+    const product = getProductData(productId);
+    
+    if (!product) {
+      productContent.innerHTML = `<div style="padding: 15rem 5vw; text-align:center; position:relative; z-index:2; color:#fff;"><h2>Compound not found.</h2><br><a href="/products.html" class="btn-primary">Back to Catalog</a></div>`;
+    } else {
+      pageTitle.textContent = `${product.name} | On1 Peps`;
+      
+      let optionsHtml = '';
+      if(product.options.length > 1) {
+        optionsHtml = `
+          <label class="prod-select-lbl">Select Size</label>
+          <select class="prod-select" id="prodSizeSelect">
+            ${product.options.map(opt => `<option value="${opt.price}">${opt.size}</option>`).join('')}
+          </select>
+        `;
+      } else {
+        optionsHtml = `
+          <label class="prod-select-lbl">Size</label>
+          <div class="prod-select" style="cursor:default;">${product.options[0].size}</div>
+        `;
+      }
+
+      productContent.innerHTML = `
+        <div class="prod-hero">
+          <div class="prod-img-col reveal visible">
+            <div class="prod-img-box">
+              <img src="https://leafy-lamington-23ec5f.netlify.app/On1%20Peps/${encodeURIComponent(product.name)}.png" onerror="this.onerror=null;this.src='https://leafy-lamington-23ec5f.netlify.app/On1%20Peps/BPC-157.png';" alt="${product.name}">
+            </div>
+          </div>
+          <div class="prod-info-col reveal d1 visible">
+            <div class="prod-cat">${product.category}</div>
+            <h1 class="prod-title">${product.name}</h1>
+            <p class="prod-desc">${product.desc}</p>
+            
+            <div class="prod-purchase-box">
+              ${optionsHtml}
+              <div class="prod-price" id="prodPriceDisplay">${product.options[0].price}</div>
+              <button class="prod-add-btn" onclick="addToCart('${product.name}', document.getElementById('prodSizeSelect') ? document.getElementById('prodSizeSelect').options[document.getElementById('prodSizeSelect').selectedIndex].text : '${product.options[0].size}', document.getElementById('prodPriceDisplay').innerText, 'https://leafy-lamington-23ec5f.netlify.app/On1%20Peps/${encodeURIComponent(product.name)}.png')">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cro-section">
+          <div class="eyebrow reveal visible" style="text-align:center;">Mechanism of Action</div>
+          <h2 class="cro-section-title reveal d1 visible">The Science Behind <em style="color:var(--pale); font-style:italic;">${product.name}</em></h2>
+          <div class="cro-grid">
+            <div class="cro-text reveal d2 visible">${product.cro.scienceText1}</div>
+            <div class="cro-text reveal d3 visible">${product.cro.scienceText2}</div>
+          </div>
+        </div>
+
+        <div class="cro-section" style="background: rgba(2,11,20,.3); border-top: 1px solid rgba(255,255,255,.05); border-bottom: 1px solid rgba(255,255,255,.05);">
+          <div class="eyebrow reveal visible" style="text-align:center;">Outcomes</div>
+          <h2 class="cro-section-title reveal d1 visible">What to Expect During <em style="color:var(--pale); font-style:italic;">Research</em></h2>
+          <div class="feelings-grid">
+            ${product.cro.feelings.map((f, i) => `
+              <div class="feeling-card reveal visible" style="transition-delay: ${(i*0.1)}s">
+                <div class="feeling-icon">${f.icon}</div>
+                <div class="feeling-text">${f.text}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="section faq-section">
+          <div class="faq-layout">
+            <div class="faq-sticky">
+              <div class="eyebrow reveal visible">Questions</div>
+              <div class="sec-title reveal d1 visible">Common<br>Inquiries</div>
+              <p class="reveal d2 visible" style="font-size:1rem;color:rgba(255,255,255,.6);line-height:1.8;margin-top:1rem">About ${product.name} protocol and testing.</p>
+            </div>
+            <div>
+              <div class="faq-list">
+                ${product.cro.faqs.map((faq, i) => `
+                  <div class="faq-item reveal visible" style="transition-delay: ${(i*0.1)}s">
+                    <div class="faq-q"><span class="faq-qt">${faq.q}</span><div class="faq-plus">+</div></div>
+                    <div class="faq-ans">${faq.a}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Rebind price selector
+      const selectEl = document.getElementById('prodSizeSelect');
+      if (selectEl) {
+        selectEl.addEventListener('change', (e) => {
+          document.getElementById('prodPriceDisplay').textContent = e.target.value;
+        });
+      }
+      
+      // Rebind FAQ click logic
+      document.querySelectorAll('.faq-q').forEach(q => {
+        q.addEventListener('click', () => {
+          const item = q.parentElement;
+          item.classList.toggle('active');
+        });
+      });
+    }
+  }
+</script>
+</body>
+</html>

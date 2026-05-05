@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="On1 Peps – Full Product Catalog.">
+<title>On1 Peps – Full Catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/style.css">
+<style>
+  .catalog-hero {
+    padding: 10rem 5vw 3rem;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+  .catalog-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  
+  .filter-controls {
+    position: relative;
+    z-index: 2;
+    padding: 0 5vw;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .search-input {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(2,11,20,.6);
+    border: 1px solid rgba(170,208,226,.2);
+    border-radius: 30px;
+    padding: 1rem 1.5rem;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    transition: all .3s;
+    backdrop-filter: blur(12px);
+  }
+  .search-input:focus {
+    outline: none;
+    border-color: var(--pale);
+    box-shadow: 0 0 20px rgba(170,208,226,.2);
+    background: rgba(2,11,20,.8);
+  }
+  
+  .category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+    max-width: 900px;
+  }
+  .cat-tab {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    color: rgba(255,255,255,.7);
+    padding: .5rem 1rem;
+    border-radius: 20px;
+    font-size: .8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .3s;
+    backdrop-filter: blur(8px);
+  }
+  .cat-tab:hover {
+    background: rgba(255,255,255,.1);
+    color: #fff;
+  }
+  .cat-tab.active {
+    background: var(--pale);
+    color: var(--navy2);
+    border-color: var(--pale);
+    box-shadow: 0 0 15px rgba(170,208,226,.3);
+  }
+
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem 5vw 8rem;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .cat-card {
+    background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.01));
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 16px;
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all .4s cubic-bezier(.16,1,.3,1);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+  .cat-card::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+    transform: skewX(-20deg); transition: 0.5s; pointer-events: none;
+  }
+  .cat-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(170,208,226,.4);
+    box-shadow: 0 20px 40px rgba(0,0,0,.4), 0 0 20px rgba(170,208,226,.15);
+    background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+  }
+  .cat-card:hover::before { left: 150%; }
+  
+  .cat-img {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+    background: radial-gradient(circle at center, rgba(170,208,226,0.08) 0%, transparent 60%);
+    border-radius: 12px;
+  }
+  .cat-img img {
+    height: 90%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+    transition: transform 0.5s cubic-bezier(.16,1,.3,1);
+  }
+  .cat-card:hover .cat-img img {
+    transform: scale(1.15) translateY(-5px);
+  }
+  
+  .cat-category {
+    font-size: .65rem;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    color: var(--pale);
+    margin-bottom: .6rem;
+    font-weight: 700;
+  }
+  
+  .cat-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: .6rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  
+  .cat-desc {
+    font-size: .85rem;
+    color: rgba(255,255,255,.6);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+  }
+  
+  .cat-select-wrap {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+  }
+  .cat-select-label {
+    font-size: .75rem;
+    color: rgba(255,255,255,.5);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .cat-select {
+    width: 100%;
+    background: rgba(2,11,20,.6);
+    border: 1px solid rgba(170,208,226,.3);
+    border-radius: 8px;
+    padding: .6rem .8rem;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: .95rem;
+    cursor: pointer;
+    transition: all .3s;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23aad0e2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+  }
+  .cat-select:focus {
+    outline: none;
+    border-color: var(--pale);
+    box-shadow: 0 0 10px rgba(170,208,226,.2);
+  }
+  
+  .cat-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  
+  .cat-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--pale);
+    text-shadow: 0 0 10px rgba(170,208,226,0.2);
+  }
+  
+  .cat-btn {
+    font-size: .75rem;
+    color: rgba(255,255,255,.9);
+    background: rgba(170,208,226,.15);
+    border: 1px solid rgba(170,208,226,.3);
+    padding: .5rem 1rem;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    transition: all .3s;
+    cursor: pointer;
+  }
+  .cat-btn:hover {
+    background: var(--pale);
+    color: var(--navy2);
+    border-color: var(--pale);
+    box-shadow: 0 0 15px rgba(170,208,226,0.4);
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div id="cg"></div>
+
+<div id="page-wrap">
+
+<nav id="mainNav">
+  <a href="/index.html" class="nav-logo">On1<em>Peps</em></a>
+  <div class="nav-links">
+    <a href="/products.html" style="color:#fff; border-bottom:2px solid var(--pale);">Products</a>
+    <a href="/index.html#quality">Research</a>
+    <a href="/index.html#features">Features</a>
+    <a href="/index.html#faq">FAQ</a>
+  </div>
+  <div style="display:flex; align-items:center; gap: 1rem;">
+    <button class="nav-cart-btn" onclick="openCart()">
+      Cart <span class="cart-count">0</span>
+    </button>
+    <a href="/products.html" class="nav-cta">Shop Now</a>
+  </div>
+</nav>
+
+<div class="catalog-hero">
+  <div class="eyebrow reveal">Complete Collection</div>
+  <h1 class="reveal d1">Premium Research<br><em style="color:var(--pale); font-style:italic;">Compounds</em></h1>
+</div>
+
+<div class="filter-controls reveal d2">
+  <input type="text" id="searchInput" class="search-input" placeholder="Search for a compound (e.g., BPC-157, Semaglutide)...">
+  <div class="category-tabs" id="categoryTabs">
+    <!-- Generated dynamically -->
+  </div>
+</div>
+
+<div class="catalog-grid" id="catalogGrid">
+  <!-- Products generated from list -->
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="/index.html" class="footer-logo">On1<em>Peps</em></a>
+      <div class="footer-desc">Premium research-grade peptides with 99%+ identity purity. Third-party tested. CoA included.</div>
+    </div>
+    <div class="footer-col"><div class="fc-title">Products</div><a href="/products.html">All Peptides</a><a href="/products.html">BPC-157</a><a href="/products.html">TB-500</a><a href="/products.html">NAD+</a></div>
+    <div class="footer-col"><div class="fc-title">Company</div><a href="/index.html#features">Features</a><a href="/index.html#quality">Research</a><a href="/cro.html">CRO</a><a href="/index.html#faq">FAQ</a></div>
+    <div class="footer-col"><div class="fc-title">Legal</div><a href="#">Terms of Service</a><a href="#">Privacy Policy</a><a href="#">Contact Us</a></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 On1 Peps. All rights reserved.</div>
+    <div class="footer-legal">For research use only. Not for human or animal consumption. You must be 21+ and a licensed research professional. We adhere to all local and state laws around Research Only Chemical sales.</div>
+  </div>
+</footer>
+
+</div><!-- end #page-wrap -->
+
+<script type="module" src="/src/main.js"></script>
+<script type="module">
+  import { products } from '/src/data.js';
+
+  const grid = document.getElementById('catalogGrid');
+  const searchInput = document.getElementById('searchInput');
+  const categoryTabs = document.getElementById('categoryTabs');
+  
+  let currentCategory = "All";
+  let currentSearch = "";
+
+  const categories = ["All", ...new Set(products.map(p => p.category))].sort();
+
+  categories.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = `cat-tab ${cat === 'All' ? 'active' : ''}`;
+    btn.textContent = cat;
+    btn.onclick = () => {
+      document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCategory = cat;
+      renderProducts();
+    };
+    categoryTabs.appendChild(btn);
+  });
+
+  function renderProducts() {
+    grid.innerHTML = '';
+    
+    const filtered = products.filter(p => {
+      const matchSearch = p.name.toLowerCase().includes(currentSearch.toLowerCase()) || p.desc.toLowerCase().includes(currentSearch.toLowerCase());
+      const matchCat = currentCategory === "All" || p.category === currentCategory;
+      return matchSearch && matchCat;
+    });
+    
+    filtered.forEach((p, index) => {
+      const card = document.createElement('a');
+      card.href = `/product.html?id=${encodeURIComponent(p.name)}`;
+      card.className = 'cat-card reveal visible';
+      card.style.animationDelay = `${(index % 10) * 0.05}s`;
+      card.style.textDecoration = 'none';
+      
+      let selectHtml = '';
+      if(p.options.length > 1) {
+        selectHtml = `
+          <div class="cat-select-wrap">
+            <div class="cat-select-label">Select Size</div>
+            <select class="cat-select" onclick="event.preventDefault()" onchange="this.closest('.cat-card').querySelector('.cat-price').innerText = this.value; event.preventDefault();">
+              ${p.options.map(opt => `<option value="${opt.price}">${opt.size}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      } else {
+        selectHtml = `
+          <div class="cat-select-wrap">
+            <div class="cat-select-label">Size</div>
+            <div style="font-size: .95rem; color:#fff; font-weight:600; padding: .6rem 0;">${p.options[0].size}</div>
+          </div>
+        `;
+      }
+
+      card.innerHTML = `
+        <div>
+          <div class="cat-img">
+            <img src="https://leafy-lamington-23ec5f.netlify.app/On1%20Peps/${encodeURIComponent(p.name)}.png" onerror="this.onerror=null;this.src='https://leafy-lamington-23ec5f.netlify.app/On1%20Peps/BPC-157.png';" alt="${p.name} Vial">
+          </div>
+          <div class="cat-category">${p.category}</div>
+          <div class="cat-name">${p.name}</div>
+          <div class="cat-desc">${p.desc}</div>
+        </div>
+        <div>
+          ${selectHtml}
+          <div class="cat-bottom">
+            <div class="cat-price">${p.options[0].price}</div>
+            <button class="cat-btn" onclick="event.preventDefault(); window.addToCart('${p.name}', this.closest('.cat-card').querySelector('.cat-select') ? this.closest('.cat-card').querySelector('.cat-select').options[this.closest('.cat-card').querySelector('.cat-select').selectedIndex].text : '${p.options[0].size}', this.closest('.cat-card').querySelector('.cat-price').innerText, 'https://leafy-lamington-23ec5f.netlify.app/On1%20Peps/${encodeURIComponent(p.name)}.png')">+ Add to Cart</button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+    
+    if(filtered.length === 0) {
+      grid.innerHTML = '<div style="color: rgba(255,255,255,.5); padding: 2rem; grid-column: 1 / -1; text-align: center;">No compounds found.</div>';
+    }
+  }
+
+  renderProducts();
+
+  searchInput.addEventListener('input', (e) => {
+    currentSearch = e.target.value;
+    renderProducts();
+  });
+</script>
+</body>
+</html>

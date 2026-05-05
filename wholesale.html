@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="On1 Peps – Wholesale & Institutional Research Applications">
+<title>Wholesale | On1 Peps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/style.css">
+<style>
+  .cro-hero { padding: 12rem 5vw 5rem; max-width: 1200px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
+  .cro-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 6vw, 4.5rem); color: #fff; line-height: 1.1; margin-bottom: 1.5rem; }
+  .cro-hero p { font-size: 1.2rem; color: rgba(255,255,255,.7); line-height: 1.6; max-width: 800px; margin: 0 auto 3rem; }
+  
+  .cro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; text-align: left; margin-top: 4rem; }
+  .cro-info { padding-right: 2rem; }
+  .cro-info h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #fff; margin-bottom: 2rem; }
+  .cro-info-item { display: flex; gap: 1.5rem; margin-bottom: 2rem; }
+  .cro-info-icon { font-size: 2rem; color: var(--pale); }
+  .cro-info-text h3 { color: #fff; font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .cro-info-text p { color: rgba(255,255,255,.6); line-height: 1.6; font-size: 0.95rem; }
+  
+  .cro-form-wrap { background: rgba(2,11,20,.6); border: 1px solid rgba(170,208,226,.2); border-radius: 24px; padding: 3rem; backdrop-filter: blur(10px); }
+  .cro-form-wrap h3 { color: #fff; font-size: 1.5rem; margin-bottom: 2rem; text-align: center; font-family: 'Playfair Display', serif; }
+  
+  .fg { margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .fg label { color: rgba(255,255,255,.8); font-size: 0.9rem; font-weight: 500; }
+  .fg input, .fg select, .fg textarea { width: 100%; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); color: #fff; padding: 1rem; border-radius: 8px; font-family: 'Inter', sans-serif; transition: all .3s; }
+  .fg input:focus, .fg select:focus, .fg textarea:focus { outline: none; border-color: var(--pale); box-shadow: 0 0 15px rgba(170,208,226,.2); }
+  .fg textarea { resize: vertical; min-height: 120px; }
+  
+  .btn-submit { width: 100%; background: var(--pale); color: var(--navy2); border: none; padding: 1.2rem; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; cursor: pointer; transition: all .3s; margin-top: 1rem; }
+  .btn-submit:hover { box-shadow: 0 0 20px rgba(170,208,226,.4); transform: translateY(-2px); }
+  
+  @media(max-width: 900px) {
+    .cro-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .cro-info { padding-right: 0; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div id="cg"></div>
+
+<div id="page-wrap">
+  <nav id="mainNav">
+    <a href="/index.html" class="nav-logo">On1<em>Peps</em></a>
+    <div class="nav-links">
+      <a href="/products.html">Products</a>
+      <a href="/verify.html">Verify Batch</a>
+      <a href="/wholesale.html" style="color:#fff; border-bottom:2px solid var(--pale);">Wholesale</a>
+      <a href="/index.html#faq">FAQ</a>
+    </div>
+    <div style="display:flex; align-items:center; gap: 1rem;">
+      <button class="nav-cart-btn" onclick="openCart()">
+        Cart <span class="cart-count">0</span>
+      </button>
+      <a href="/products.html" class="nav-cta">Shop All</a>
+    </div>
+  </nav>
+
+  <div class="cro-hero">
+    <div class="eyebrow reveal visible">B2B & Institutional</div>
+    <h1 class="reveal d1 visible">Wholesale Purchasing</h1>
+    <p class="reveal d2 visible">We supply independent laboratories, compounding pharmacies, and clinical research institutions with high-volume, verified research peptides at tiered wholesale pricing.</p>
+    
+    <div class="cro-grid">
+      <div class="cro-info reveal d3 visible">
+        <h2>Why Partner With Us?</h2>
+        <div class="cro-info-item">
+          <div class="cro-info-icon">🔬</div>
+          <div class="cro-info-text">
+            <h3>Verified US Testing</h3>
+            <p>Every single batch is tested by independent US laboratories for 99%+ identity purity via HPLC and Mass Spectrometry. We never ship untested bulk powder.</p>
+          </div>
+        </div>
+        <div class="cro-info-item">
+          <div class="cro-info-icon">📈</div>
+          <div class="cro-info-text">
+            <h3>Tiered Volume Pricing</h3>
+            <p>Access aggressive discounting brackets (10-kits+, 50-kits+, 100-kits+) tailored to your institution's monthly throughput.</p>
+          </div>
+        </div>
+        <div class="cro-info-item">
+          <div class="cro-info-icon">⚡</div>
+          <div class="cro-info-text">
+            <h3>Priority Fulfillment</h3>
+            <p>Wholesale partners receive dedicated account management and expedited domestic fulfillment to ensure you never face supply chain shortages.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="cro-form-wrap reveal d4 visible">
+        <h3>Wholesale Application</h3>
+        <form onsubmit="event.preventDefault(); alert('Application submitted successfully. Our B2B team will contact you within 24 hours.');">
+          <div class="fg">
+            <label>Institution / Company Name</label>
+            <input type="text" required placeholder="e.g. Apex Clinical Research">
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="fg">
+              <label>Contact Name</label>
+              <input type="text" required placeholder="First & Last Name">
+            </div>
+            <div class="fg">
+              <label>Contact Email</label>
+              <input type="email" required placeholder="name@institution.edu">
+            </div>
+          </div>
+          <div class="fg">
+            <label>Primary Compound of Interest</label>
+            <select required>
+              <option value="">Select a compound...</option>
+              <option>Semaglutide</option>
+              <option>Tirzepatide</option>
+              <option>Retatrutide</option>
+              <option>BPC-157 / TB-500</option>
+              <option>Multiple Compounds</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Estimated Monthly Volume (Kits)</label>
+            <select required>
+              <option value="">Select volume...</option>
+              <option>10 - 49 Kits</option>
+              <option>50 - 99 Kits</option>
+              <option>100 - 499 Kits</option>
+              <option>500+ Kits</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Additional Information</label>
+            <textarea placeholder="Tell us about your research goals and specific requirements..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Submit Application</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div>
+        <a href="/index.html" class="footer-logo">On1<em>Peps</em></a>
+        <div class="footer-desc">Premium research-grade peptides with 99%+ identity purity. Third-party tested. CoA included.</div>
+      </div>
+      <div class="footer-col"><div class="fc-title">Products</div><a href="/products.html">All Peptides</a><a href="/verify.html">Verify Batch</a></div>
+      <div class="footer-col"><div class="fc-title">Company</div><a href="/wholesale.html">Wholesale</a><a href="/index.html#faq">FAQ</a></div>
+      <div class="footer-col"><div class="fc-title">Legal</div><a href="#">Terms of Service</a><a href="#">Privacy Policy</a></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 On1 Peps. All rights reserved.</div>
+      <div class="footer-legal">For research use only. Not for human or animal consumption. You must be 21+ and a licensed research professional. We adhere to all local and state laws around Research Only Chemical sales.</div>
+    </div>
+  </footer>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

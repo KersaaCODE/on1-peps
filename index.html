@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="On1 Peps – Premium Research Peptides with 99%+ Identity Purity, HPLC & Mass Spec Verified.">
+<title>On1 Peps – Premium Research Peptides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+<!-- GLOBAL STARFIELD + AURORA CANVAS — fixed behind everything -->
+<canvas id="bg-canvas"></canvas>
+
+<div id="cg"></div>
+
+<div id="page-wrap">
+
+<!-- MODAL -->
+<div id="mo" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-ey">Before You Continue</div>
+      <h2>Research Use Only</h2>
+    </div>
+    <div class="modal-bd">
+      <p>All products are sold in lyophilized powder form for <strong style="color:rgba(255,255,255,.9)">research purposes only</strong>. No dosing instructions provided. Research supplies not included.</p>
+      <p>We are not a pharmacy. You must be <strong style="color:rgba(255,255,255,.9)">21+</strong> and a licensed research professional to purchase.</p>
+    </div>
+    <div class="modal-ac">
+      <button class="btn-agree" id="btnAgree">I Agree — Continue</button>
+      <button class="btn-dec" id="btnDecline">Decline</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">On1<em>Peps</em></a>
+  <div class="nav-links">
+    <a href="/index.html#products">Products</a>
+    <a href="/index.html#quality">Research</a>
+    <a href="/index.html#features">Features</a>
+    <a href="/index.html#faq">FAQ</a>
+  </div>
+  <div style="display:flex; align-items:center; gap: 1rem;">
+    <button class="nav-cart-btn" onclick="openCart()">
+      Cart <span class="cart-count">0</span>
+    </button>
+    <a href="#products" class="nav-cta">Shop Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-product">
+    <div class="hero-product-glow"></div>
+    <img src="https://leafy-lamington-23ec5f.netlify.app/On1%20Peps/BPC-157.png" alt="BPC-157 research peptide" id="heroImg">
+  </div>
+  <div class="hero-badge-card">
+    <div class="hbc-ey" id="hbcEy">Featured · BPC-157</div>
+    <div class="hbc-title" id="hbcTitle">$54.99 · 5mg Vial</div>
+    <div class="hbc-sub">99%+ purity · CoA included · Ships today</div>
+    <div class="hbc-dots">
+      <div class="hbc-dot on"></div><div class="hbc-dot"></div>
+      <div class="hbc-dot"></div><div class="hbc-dot"></div>
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><div class="hero-eyebrow-dot"></div>Research-Grade Peptides · US-Based · Est. 2024</div>
+    <h1 class="hero-h1">Premium<br>Peptides,<br><em>Verified.</em></h1>
+    <p class="hero-sub">99%+ identity purity confirmed by independent US laboratories. Certificate of Analysis included free with every order.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Browse Collection</a>
+      <a href="#quality" class="btn-text">Quality standards</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-pill"><span class="stat-n" data-count="99" data-suffix="%+">99%+</span><span class="stat-l">Purity</span></div>
+      <div class="stat-pill"><span class="stat-n" data-count="14" data-suffix="+">14+</span><span class="stat-l">Compounds</span></div>
+      <div class="stat-pill"><span class="stat-n">US</span><span class="stat-l">Labs Only</span></div>
+      <div class="stat-pill"><span class="stat-n">1 Day</span><span class="stat-l">Ships</span></div>
+    </div>
+  </div>
+  <div class="hero-bottom-fade"></div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="mq-item">99%+ Identity Purity</div><div class="mq-item">HPLC &amp; Mass Spec Verified</div>
+    <div class="mq-item">CoA Included Free</div><div class="mq-item">US-Based Labs Only</div>
+    <div class="mq-item">Same-Day Fulfillment</div><div class="mq-item">Free Shipment Protection</div>
+    <div class="mq-item">14+ Research Compounds</div><div class="mq-item">Third-Party Tested</div>
+    <div class="mq-item">Lyophilized Powder Form</div><div class="mq-item">Research Use Only</div>
+    <div class="mq-item">99%+ Identity Purity</div><div class="mq-item">HPLC &amp; Mass Spec Verified</div>
+    <div class="mq-item">CoA Included Free</div><div class="mq-item">US-Based Labs Only</div>
+    <div class="mq-item">Same-Day Fulfillment</div><div class="mq-item">Free Shipment Protection</div>
+    <div class="mq-item">14+ Research Compounds</div><div class="mq-item">Third-Party Tested</div>
+    <div class="mq-item">Lyophilized Powder Form</div><div class="mq-item">Research Use Only</div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><div class="trust-dot">✓</div>HPLC &amp; Mass Spec Verified</div>
+  <div class="trust-item"><div class="trust-dot">✓</div>Free CoA Every Order</div>
+  <div class="trust-item"><div class="trust-dot">✓</div>Free Shipment Protection</div>
+  <div class="trust-item"><div class="trust-dot">✓</div>US Facilities Only</div>
+  <div class="trust-item"><div class="trust-dot">✓</div>Same-Day Processing</div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products" class="section">
+  <div class="sec-hdr">
+    <div><div class="eyebrow reveal">Our Catalog</div><div class="sec-title reveal d1">Research Peptide<br>Collection</div></div>
+    <a href="#products" class="link-arrow reveal">View all 14+ compounds</a>
+  </div>
+  <div class="pgrid">
+    <a href="/product.html?id=BPC-157" class="pcard reveal d1">
+      <div class="pcard-img"><div class="pcard-badge">Popular</div><img src="https://leafy-lamington-23ec5f.netlify.app/On1%20Peps/BPC-157.png" alt="BPC-157"></div>
+      <div class="pcard-info"><div class="pcard-name">BPC-157</div><div class="pcard-desc">Body Protection Compound. Widely studied for tissue repair and recovery.</div><div class="pcard-footer"><span class="pcard-price">$147.50</span><span class="pcard-btn">View details</span></div></div>
+    </a>
+    <a href="/product.html?id=TB-500" class="pcard reveal d2">
+      <div class="pcard-img"><div class="pcard-badge">Popular</div><img src="https://leafy-lamington-23ec5f.netlify.app/On1%20Peps/TB-500.png" alt="TB-500"></div>
+      <div class="pcard-info"><div class="pcard-name">TB-500</div><div class="pcard-desc">Thymosin Beta-4 fragment. Studied for healing, recovery, and cellular migration.</div><div class="pcard-footer"><span class="pcard-price">$247.50</span><span class="pcard-btn">View details</span></div></div>
+    </a>
+    <a href="/product.html?id=Retatrutide" class="pcard reveal d3">
+      <div class="pcard-img"><div class="pcard-badge nb">New</div><img src="https://leafy-lamington-23ec5f.netlify.app/On1%20Peps/GLP3R%20Reta.png" alt="GLP-1R Retatrutide"></div>
+      <div class="pcard-info"><div class="pcard-name">Retatrutide</div><div class="pcard-desc">Triple-agonist for GLP-1, GIP, and glucagon receptor pathway research.</div><div class="pcard-footer"><span class="pcard-price">$225.00</span><span class="pcard-btn">View details</span></div></div>
+    </a>
+    <a href="/product.html?id=NAD%2B" class="pcard reveal d4">
+      <div class="pcard-img"><img src="https://leafy-lamington-23ec5f.netlify.app/On1%20Peps/NAD%2B.png" alt="NAD+"></div>
+      <div class="pcard-info"><div class="pcard-name">NAD+</div><div class="pcard-desc">Nicotinamide Adenine Dinucleotide. Researched for energy metabolism and longevity.</div><div class="pcard-footer"><span class="pcard-price">$212.50</span><span class="pcard-btn">View details</span></div></div>
+    </a>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="sb-item reveal"><div class="sb-n" data-count="99" data-suffix="%+">99<span>%+</span></div><div class="sb-l">Identity Purity</div></div>
+  <div class="sb-item reveal d1"><div class="sb-n" data-count="14" data-suffix="+">14<span>+</span></div><div class="sb-l">Compounds</div></div>
+  <div class="sb-item reveal d2"><div class="sb-n" data-count="1000" data-suffix="+">1000<span>+</span></div><div class="sb-l">Orders Shipped</div></div>
+  <div class="sb-item reveal d3"><div class="sb-n" data-count="100" data-suffix="%">100<span>%</span></div><div class="sb-l">US-Sourced</div></div>
+</div>
+
+<!-- FEATURE STRIP -->
+<div class="fstrip">
+  <div class="fs-item reveal"><div class="fs-num">01</div><div class="fs-title">99%+ Identity Purity</div><div class="fs-desc">Every batch HPLC &amp; Mass Spec verified by independent US labs.</div></div>
+  <div class="fs-item reveal d1"><div class="fs-num">02</div><div class="fs-title">Full CoA Included</div><div class="fs-desc">Third-party Certificate of Analysis ships free with every order.</div></div>
+  <div class="fs-item reveal d2"><div class="fs-num">03</div><div class="fs-title">Same-Day Fulfillment</div><div class="fs-desc">Shipped from US facilities same-day, tracking included.</div></div>
+  <div class="fs-item reveal d3"><div class="fs-num">04</div><div class="fs-title">Free Reship Protection</div><div class="fs-desc">Lost or damaged — we reship at zero cost. Every order covered.</div></div>
+</div>
+
+<!-- SHOWCASE / QUALITY -->
+<div class="showcase" id="quality">
+  <div class="sc-img">
+    <img src="https://leafy-lamington-23ec5f.netlify.app/On1%20Peps/Semax.png" alt="Semax" id="parallaxImg">
+    <div class="sc-img-cap reveal">
+      <div class="sc-tag">Featured Compound</div>
+      <div class="sc-cap-title">Semax — Nootropic<br>Research Peptide</div>
+    </div>
+  </div>
+  <div class="sc-content">
+    <div class="eyebrow reveal">Quality You Can Verify</div>
+    <div class="sec-title reveal d1">Not Just Trust —<br>Verify Every Batch.</div>
+    <p class="reveal d2">Every compound is identity-tested by independent US labs via HPLC and Mass Spec. Your CoA ships with every order automatically.</p>
+    <div class="bar-row reveal d2"><div class="bar-lbl"><span>Potency</span><span>Maximum</span></div><div class="bar-track"><div class="bar-fill" data-w="98"></div></div></div>
+    <div class="bar-row reveal d3"><div class="bar-lbl"><span>Purity</span><span>99%+</span></div><div class="bar-track"><div class="bar-fill" data-w="99"></div></div></div>
+    <div class="bar-row reveal d4"><div class="bar-lbl"><span>Stability</span><span>Optimal</span></div><div class="bar-track"><div class="bar-fill" data-w="96"></div></div></div>
+    <div class="bar-row reveal d5"><div class="bar-lbl"><span>Safety Standards</span><span>Strict</span></div><div class="bar-track"><div class="bar-fill" data-w="100"></div></div></div>
+    <br><a href="#products" class="btn-primary reveal d5" style="display:inline-block;margin-top:.5rem">Browse All Compounds</a>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features" class="section feat-section">
+  <div class="eyebrow reveal">Why On1 Peps</div>
+  <div class="sec-title reveal d1">Everything You Need<br>to Succeed in Research</div>
+  <div class="feat-grid">
+    <div class="feat-card reveal d1"><div class="feat-n">01</div><div class="feat-title">99%+ Identity Purity</div><div class="feat-desc">Every batch HPLC &amp; Mass Spec verified by independent US labs. No exceptions, no compromises.</div></div>
+    <div class="feat-card reveal d2"><div class="feat-n">02</div><div class="feat-title">Full CoA Included</div><div class="feat-desc">Certificate of Analysis ships free. Third-party documentation — no request needed.</div></div>
+    <div class="feat-card reveal d3"><div class="feat-n">03</div><div class="feat-title">Same-Day Fulfillment</div><div class="feat-desc">Orders processed and shipped same-day from US facilities. No middlemen, no delays.</div></div>
+    <div class="feat-card reveal d4"><div class="feat-n">04</div><div class="feat-title">Free Shipment Protection</div><div class="feat-desc">Lost, damaged, or stolen? We reship at no cost. Every order covered automatically.</div></div>
+    <div class="feat-card reveal d5"><div class="feat-n">05</div><div class="feat-title">Lab-Grade Standards</div><div class="feat-desc">Synthesized under strict conditions, tested by independent US labs at every stage.</div></div>
+    <div class="feat-card reveal d6"><div class="feat-n">06</div><div class="feat-title">Researcher Support</div><div class="feat-desc">Dedicated support for the research community. Questions about compounds? We're here.</div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section faq-section">
+  <div class="faq-layout">
+    <div class="faq-sticky">
+      <div class="eyebrow reveal">Questions</div>
+      <div class="sec-title reveal d1">Frequently<br>Asked</div>
+      <p class="reveal d2" style="font-size:1rem;color:rgba(255,255,255,.6);line-height:1.8;font-weight:400;margin-top:1rem">Everything about our peptides, testing, and ordering process.</p>
+      <div class="faq-img-wrap reveal d3">
+        <img src="https://leafy-lamington-23ec5f.netlify.app/On1%20Peps/Tesamorelin.png" alt="Tesamorelin">
+        <div class="faq-img-cap"><p>Tesamorelin — Growth Hormone–Releasing Hormone analogue</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item reveal"><div class="faq-q"><span class="faq-qt">What purity level are your peptides?</span><div class="faq-plus">+</div></div><div class="faq-ans">All products are verified to 99%+ identity purity via HPLC and Mass Spectrometry by independent US laboratories.</div></div>
+        <div class="faq-item reveal d1"><div class="faq-q"><span class="faq-qt">Do you include a Certificate of Analysis?</span><div class="faq-plus">+</div></div><div class="faq-ans">Yes. Every order ships with a full CoA documenting identity, purity, and testing results. No need to request separately.</div></div>
+        <div class="faq-item reveal d2"><div class="faq-q"><span class="faq-qt">What is shipment protection?</span><div class="faq-plus">+</div></div><div class="faq-ans">Every order includes free shipment protection. Lost, damaged, or stolen — we reship at no cost, no questions asked.</div></div>
+        <div class="faq-item reveal d3"><div class="faq-q"><span class="faq-qt">Where are your peptides sourced?</span><div class="faq-plus">+</div></div><div class="faq-ans">All products are sourced and shipped from US-based facilities. Testing by independent, accredited American laboratories.</div></div>
+        <div class="faq-item reveal d4"><div class="faq-q"><span class="faq-qt">How should I store my peptides?</span><div class="faq-plus">+</div></div><div class="faq-ans">Store lyophilized peptides in a cool, dry place. For long-term storage, refrigeration or freezing is recommended. Once reconstituted, refrigerate and use within the recommended timeframe.</div></div>
+        <div class="faq-item reveal d5"><div class="faq-q"><span class="faq-qt">Are you a pharmacy?</span><div class="faq-plus">+</div></div><div class="faq-ans">No. On1 Peps is not a pharmacy. No dosing instructions or medical advice. All products are for research use only by licensed professionals aged 21+.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-sec" id="contact">
+  <div class="cta-content">
+    <div class="eyebrow reveal" style="display:flex;justify-content:center">Ready to Begin</div>
+    <h2 class="reveal d1">Research-Grade.<br><em style="font-style:italic;color:var(--pale)">Verified.</em></h2>
+    <p class="reveal d2">Browse 14+ compounds — 99%+ purity, full CoA,<br>and free shipment protection on every order.</p>
+    <a href="#products" class="btn-cta-big reveal d3">Shop the Collection</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#" class="footer-logo">On1<em>Peps</em></a>
+      <div class="footer-desc">Premium research-grade peptides with 99%+ identity purity. Third-party tested. CoA included.</div>
+    </div>
+    <div class="footer-col"><div class="fc-title">Products</div><a href="#products">All Peptides</a><a href="#products">BPC-157</a><a href="#products">TB-500</a><a href="#products">NAD+</a><a href="#products">Blends</a></div>
+    <div class="footer-col"><div class="fc-title">Company</div><a href="#features">Features</a><a href="#quality">Research</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+    <div class="footer-col"><div class="fc-title">Legal</div><a href="#">Terms of Service</a><a href="#">Privacy Policy</a><a href="#contact">Contact Us</a></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 On1 Peps. All rights reserved.</div>
+    <div class="footer-legal">For research use only. Not for human or animal consumption. You must be 21+ and a licensed research professional. We adhere to all local and state laws around Research Only Chemical sales.</div>
+  </div>
+</footer>
+
+</div><!-- end #page-wrap -->
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
